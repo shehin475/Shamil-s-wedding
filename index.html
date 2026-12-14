@@ -1,4 +1,10 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}[hidden]{display:none!important}*{box-sizing:border-box}</style>
 <title>Wedding invitation</title>
 <meta name="claude:search" content="A wedding invitation website with placeholders for the couple, functions, venues, RSVP, stay, photos and family contacts. Guests read the schedule and find directions. Elegant emerald and gold arch styling, also called an e-invite.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -25,12 +31,29 @@ form{display:grid;gap:12px;background:var(--card);border:1px solid var(--line);p
 label{display:grid;gap:4px}
 input,select{font:inherit;padding:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:0}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.gallery-picker{margin:0 auto 1rem;max-width:420px;padding:14px;background:var(--card);border:1px solid var(--line);text-align:center}
-.gallery-picker input{width:100%;margin-top:8px}
-.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-.gallery-grid figure{margin:0;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);background:var(--card)}
-.gallery-grid img{display:block;width:100%;height:100%;object-fit:cover}
-.gallery-status{text-align:center;color:var(--soft)}
+.stage{position:relative}
+.track{display:flex;gap:4px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:20px 17%;perspective:900px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;border:0;padding:0;background:none;cursor:zoom-in}
+.frame{display:block;position:relative;aspect-ratio:3/4;overflow:hidden;border-radius:200px 200px 8px 8px;border:1px solid var(--gold);background:linear-gradient(160deg,#0f5c4a,#a67c2e);transition:transform .5s,opacity .5s,box-shadow .5s;transform:scale(.82);opacity:.5}
+.slide.before .frame{transform:rotateY(28deg) scale(.82)}
+.slide.after .frame{transform:rotateY(-28deg) scale(.82)}
+.slide.on .frame{transform:none;opacity:1;box-shadow:0 16px 32px rgba(0,0,0,.25)}
+.frame img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.on img{animation:zoom 7s ease-out forwards}
+@keyframes zoom{to{transform:scale(1.12)}}
+.empty{position:absolute;inset:0;display:grid;place-content:center;padding:16px;color:#fff;font:italic 600 1.5rem "Cormorant Garamond",Georgia,serif}
+.cap{text-align:center;font:italic 600 1.35rem "Cormorant Garamond",Georgia,serif;color:var(--accent);margin:0}
+.controls{display:flex;justify-content:center;align-items:center;gap:8px}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:8px;background:var(--line);transition:width .4s,background .4s}
+.dots i.on{width:24px;background:var(--gold)}
+dialog{border:0;padding:0;background:transparent;max-width:94vw;max-height:94vh;overflow:hidden}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog img{display:block;max-width:94vw;max-height:84vh;margin:auto}
+dialog[open]{animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.9)}}
+@media (prefers-reduced-motion:reduce){.slide.on img,dialog[open]{animation:none}.frame{transition:none}}
 </style>
 <main>
 <header>
@@ -44,7 +67,7 @@ input,select{font:inherit;padding:8px;border:1px solid var(--line);background:va
 
 <h2>Functions</h2>
 <ul>
-<li data-event="Haldi" data-date="" data-venue=""><b>To Be Announced</b><br></li>
+<li><b>To Be Announced</b></li>
 <!--
 <li data-event="Mehendi" data-date="" data-venue=""><b>Mehendi</b>[Date] · [Time] · [Venue]<br><small>Dress: green</small></li>
 <li data-event="Sangeet" data-date="" data-venue=""><b>Sangeet</b>[Date] · [Time] · [Venue]<br><small>Dress: festive</small></li>
@@ -52,13 +75,13 @@ input,select{font:inherit;padding:8px;border:1px solid var(--line);background:va
 <li data-event="Reception" data-date="" data-venue=""><b>Reception</b>[Date] · [Time] · [Venue]<br><small>Dress: formal or traditional</small></li>
 -->
 </ul>
-
+<!--
 <h2>Our story</h2>
 <p>[Two or three lines about how the couple met or how the families came together. Add a few photos here.]</p>
 
 <h2>Venue and travel</h2>
 <ul>
-<li><b>[Venue name]</b>[Full address]<br><small>Map link: [paste Google Maps link]</small></li>
+<li><b></b>[Full address]<br><small>Map link: [paste Google Maps link]</small></li>
 <li><b>Getting there</b>Nearest station: [name]. Nearest airport: [name].</li>
 <li><b>Stay</b>[Hotel name and address for outstation guests]</li>
 </ul>
@@ -76,25 +99,63 @@ input,select{font:inherit;padding:8px;border:1px solid var(--line);background:va
 <button type="button" class="btn" id="copy">Copy message</button>
 </div>
 </form>
+-->
+<h2>Our moments</h2>
+<div class="stage">
+<div class="track" id="track" tabindex="0" aria-label="Photos of the couple"></div>
+<p class="cap" id="cap" aria-live="polite"></p>
+<div class="controls">
+<button type="button" class="btn" id="prev" aria-label="Previous photo">&#8249;</button>
+<div class="dots" id="dots" aria-hidden="true"></div>
+<button type="button" class="btn" id="next" aria-label="Next photo">&#8250;</button>
+</div>
+<div style="text-align:center"><button type="button" class="btn" id="play">Pause slideshow</button></div>
+</div>
+<dialog id="box"><img id="big" alt=""><form method="dialog" style="background:none;border:0;justify-content:center"><button class="btn">Close</button></form></dialog>
 
-<h2>Photo gallery</h2>
-<p class="note" style="text-align:center">Choose your favorite photos to create a gallery on this device. Your photos stay in your browser and are not uploaded.</p>
-<label class="gallery-picker">Add photos
-<input id="gallery-files" type="file" accept="image/*" multiple>
-</label>
-<p id="gallery-status" class="gallery-status" aria-live="polite">Choose image files to see them here.</p>
-<div id="gallery" class="gallery-grid" aria-label="Wedding photo gallery"></div>
+<h2>Wall of moments</h2>
+<div class="wall" id="wall">
+  <div class="row"></div>
+  <div class="row reverse"></div>
+  <div class="row"></div>
+</div>
+
+<style>
+.wall{display:grid;gap:10px;overflow:hidden;padding:8px 0}
+.row{display:flex;width:max-content;animation:drift 40s linear infinite}
+.row.reverse{animation-direction:reverse;animation-duration:50s}
+.wall:hover .row,.wall:active .row{animation-play-state:paused}
+.row img{width:140px;height:180px;margin-right:10px;object-fit:cover;border-radius:70px 70px 6px 6px;border:1px solid #a67c2e;background:linear-gradient(160deg,#0f5c4a,#a67c2e);transition:transform .4s}
+.row img:hover{transform:scale(1.06)}
+@keyframes drift{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.row{animation:none}.wall{overflow-x:auto}}
+</style>
+
+<script>
+(() => {
+  // add or remove your file names here
+  const photos = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"];
+  document.querySelectorAll("#wall .row").forEach((row, r) => {
+    const set = photos.slice(r).concat(photos.slice(0, r)); // different start per row
+    [...set, ...set, ...set, ...set].forEach(name => {
+      const img = new Image();
+      img.alt = "";
+      img.onerror = () => img.removeAttribute("src");
+      img.src = "photos/" + name;
+      row.appendChild(img);
+    });
+  });
+})();
+</script>
 
 <h2>Photos and live stream</h2>
 <ul>
-<li><b>Share your photos</b>[Google Photos album link]</li>
-<li><b>Watch from home</b>[YouTube live link]</li>
+<li><b>Share your photos</b>Link Will be uploaded soon</li>
 </ul>
 
 <h2>Family contacts</h2>
 <ul>
-<li><b>[Name], general queries</b>[Phone number]</li>
-<li><b>[Name], travel and stay</b>[Phone number]</li>
+<li><b>Shehinshai, general queries</b>+91 9746264911</li>
 </ul>
 </main>
 <script>
@@ -102,29 +163,71 @@ input,select{font:inherit;padding:8px;border:1px solid var(--line);background:va
 const WEDDING_DATE = "";
 const WHATSAPP_NUMBER = "";
 const $ = id => document.getElementById(id);
-let galleryUrls = [];
-$("gallery-files").addEventListener("change", e => {
-  galleryUrls.forEach(URL.revokeObjectURL);
-  galleryUrls = [];
-  const gallery = $("gallery");
-  gallery.replaceChildren();
-  const files = Array.from(e.target.files).filter(file => file.type.startsWith("image/"));
-  $("gallery-status").textContent = files.length ? files.length + (files.length === 1 ? " photo selected" : " photos selected") : "No image files selected yet.";
-  files.forEach((file, index) => {
-    const url = URL.createObjectURL(file);
-    galleryUrls.push(url);
-    const figure = document.createElement("figure");
-    const img = document.createElement("img");
-    img.src = url;
-    img.alt = "Wedding gallery photo " + (index + 1);
-    figure.appendChild(img);
-    gallery.appendChild(figure);
+// Photos: put these files in a "photos" folder next to index.html. Edit captions freely.
+const PHOTOS = [
+  ["photos/1.jpg", "Shamil & Nesli"],
+  ["photos/2.jpg", "The groom"],
+  ["photos/3.jpg", "The bride"],
+  ["photos/4.jpg", "Two families, one joy"],
+  ["photos/5.jpg", "A new beginning"]
+];
+const track = $("track"), box = $("box");
+let current = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false;
+const slides = PHOTOS.map(([src, caption], i) => {
+  const b = document.createElement("button"), frame = document.createElement("span"), img = document.createElement("img");
+  b.type = "button"; b.className = "slide"; frame.className = "frame";
+  img.alt = caption;
+  img.onerror = () => {
+    const s = document.createElement("span");
+    s.className = "empty"; s.textContent = caption;
+    img.replaceWith(s);
+  };
+  img.src = src;
+  frame.appendChild(img); b.appendChild(frame); track.appendChild(b);
+  $("dots").appendChild(document.createElement("i"));
+  b.addEventListener("click", () => {
+    if (i !== current) return go(i);
+    if (!b.querySelector("img")) return;
+    $("big").src = src; $("big").alt = caption; box.showModal();
   });
+  return b;
 });
+function mark(i) {
+  current = i;
+  slides.forEach((s, n) => {
+    s.classList.toggle("on", n === i);
+    s.classList.toggle("before", n < i);
+    s.classList.toggle("after", n > i);
+    $("dots").children[n].classList.toggle("on", n === i);
+  });
+  $("cap").textContent = PHOTOS[i][1];
+}
+function go(i) {
+  const s = slides[(i + slides.length) % slides.length];
+  track.scrollTo({left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: "smooth"});
+}
+track.addEventListener("scroll", () => {
+  const mid = track.scrollLeft + track.clientWidth / 2;
+  const dist = s => Math.abs(s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - mid);
+  const i = slides.reduce((best, s, n) => dist(s) < dist(slides[best]) ? n : best, 0);
+  if (i !== current) mark(i);
+});
+$("prev").onclick = () => go(current - 1);
+$("next").onclick = () => go(current + 1);
+track.addEventListener("keydown", e => {
+  if (e.key === "ArrowLeft") { e.preventDefault(); go(current - 1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); go(current + 1); }
+});
+const label = () => $("play").textContent = playing ? "Pause slideshow" : "Play slideshow";
+$("play").onclick = () => { playing = !playing; label(); };
+new IntersectionObserver(e => visible = e[0].isIntersecting, {threshold: .5}).observe(track);
+setInterval(() => { if (playing && visible && !box.open) go(current + 1); }, 3500);
+mark(0); label();
 if (WEDDING_DATE) {
   const d = Math.ceil((new Date(WEDDING_DATE + "T00:00:00+05:30") - Date.now()) / 864e5);
   if (d > 0) $("count").textContent = d + (d === 1 ? " day to go" : " days to go");
 }
+if ($("copy")) {
 $("rsvp").addEventListener("submit", e => {
   e.preventDefault();
   const text = `Wedding RSVP\nName: ${$("name").value}\nPeople: ${$("people").value}\nAttending: ${$("events").value}\nRoom or pickup: ${$("help").value}`;
@@ -138,6 +241,7 @@ $("copy").addEventListener("click", () => {
     .then(() => $("copy").textContent = "Copied")
     .catch(() => getSelection().selectAllChildren($("msg")));
 });
+}
 // calendar and directions buttons
 document.querySelectorAll("[data-event]").forEach(li => {
   const q = new URLSearchParams({action: "TEMPLATE", text: li.dataset.event + " - family wedding"});
@@ -156,5 +260,4 @@ function nextDay(s) {
   return d.toISOString().slice(0, 10).replaceAll("-", "");
 }
 </script>
-
-</body></html>
+</html>
