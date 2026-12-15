@@ -563,6 +563,7 @@ li:hover { background:rgba(166,124,46,.055); transform:translateY(-2px); }
 </form>
 -->
 <h2>Our moments</h2>
+<!-- Add real photo paths to PHOTOS in the final script before publishing. -->
 <div class="stage">
 <div class="track" id="track" tabindex="0" aria-label="Photos of the couple"></div>
 <p class="cap" id="cap" aria-live="polite"></p>
@@ -594,20 +595,25 @@ li:hover { background:rgba(166,124,46,.055); transform:translateY(-2px); }
 </style>
 
 <script>
-(() => {
-  // add or remove your file names here
-  const photos = ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg"];
+window.populateInvitationWall = function (photos) {
   document.querySelectorAll("#wall .row").forEach((row, r) => {
-    const set = photos.slice(r).concat(photos.slice(0, r)); // different start per row
-    [...set, ...set, ...set, ...set].forEach(name => {
+    row.replaceChildren();
+    if (!photos || !photos.length) {
+      row.hidden = true;
+      return;
+    }
+    row.hidden = false;
+    const ordered = photos.slice(r).concat(photos.slice(0, r));
+    [...ordered, ...ordered, ...ordered, ...ordered].forEach(([src, caption]) => {
       const img = new Image();
-      img.alt = "";
-      img.onerror = () => { img.removeAttribute("src"); img.alt = "Photo unavailable"; };
-      img.src = "photos/" + name;
+      img.alt = caption || "";
+      img.loading = "lazy";
+      img.onerror = () => img.remove();
+      img.src = src;
       row.appendChild(img);
     });
   });
-})();
+};
 </script>
 
 <h2>Photos and live stream</h2>
@@ -622,6 +628,7 @@ li:hover { background:rgba(166,124,46,.055); transform:translateY(-2px); }
 </main>
 <script>
 // Fill these in. Date as "YYYY-MM-DD", WhatsApp number with country code, e.g. "91XXXXXXXXXX"
+const $ = id => document.getElementById(id);
 
 // Opening experience: a glowing crest gives way to the invitation.
 document.body.classList.add("invitation-locked");
@@ -666,17 +673,24 @@ updateReadingProgress();
 
 const WEDDING_DATE = "";
 const WHATSAPP_NUMBER = "";
-const $ = id => document.getElementById(id);
-// Photos: put these files in a "photos" folder next to index.html. Edit captions freely.
-const PHOTOS = [
-  ["photos/1.jpg", "Shamil & Nesli"],
-  ["photos/2.jpg", "The groom"],
-  ["photos/3.jpg", "The bride"],
-  ["photos/4.jpg", "Two families, one joy"],
-  ["photos/5.jpg", "A new beginning"]
-];
+// Add your actual image paths here. Leave empty until the photos are uploaded.
+// Example: [["photos/1.jpg", "Shamil & Nesli"], ["photos/2.jpg", "The groom"]]
+const PHOTOS = [];
+if (window.populateInvitationWall) window.populateInvitationWall(PHOTOS);
 const track = $("track"), box = $("box");
 let current = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, visible = false;
+if (!PHOTOS.length && track) {
+  const empty = document.createElement("p");
+  empty.className = "note";
+  empty.textContent = "Couple photos will appear here soon.";
+  empty.style.textAlign = "center";
+  track.replaceWith(empty);
+  $("cap").textContent = "";
+  $("dots").hidden = true;
+  $("prev").hidden = true;
+  $("next").hidden = true;
+  $("play").hidden = true;
+}
 const slides = PHOTOS.map(([src, caption], i) => {
   const b = document.createElement("button"), frame = document.createElement("span"), img = document.createElement("img");
   b.type = "button"; b.className = "slide"; frame.className = "frame";
@@ -710,6 +724,7 @@ function go(i) {
   const s = slides[(i + slides.length) % slides.length];
   track.scrollTo({left: s.offsetLeft - track.offsetLeft - (track.clientWidth - s.offsetWidth) / 2, behavior: "smooth"});
 }
+if (slides.length) {
 track.addEventListener("scroll", () => {
   const mid = track.scrollLeft + track.clientWidth / 2;
   const dist = s => Math.abs(s.offsetLeft - track.offsetLeft + s.offsetWidth / 2 - mid);
@@ -724,10 +739,13 @@ track.addEventListener("keydown", e => {
 });
 const label = () => $("play").textContent = playing ? "Pause slideshow" : "Play slideshow";
 $("play").onclick = () => { playing = !playing; label(); };
-new IntersectionObserver(e => visible = e[0].isIntersecting, {threshold: .5}).observe(track);
+if ("IntersectionObserver" in window) {
+  new IntersectionObserver(e => visible = e[0].isIntersecting, {threshold: .5}).observe(track);
+}
 setInterval(() => { if (playing && visible && !box.open) go(current + 1); }, 3500);
-if (slides.length) mark(0);
+mark(0);
 label();
+}
 if (WEDDING_DATE) {
   const d = Math.ceil((new Date(WEDDING_DATE + "T00:00:00+05:30") - Date.now()) / 864e5);
   if (d > 0) $("count").textContent = d + (d === 1 ? " day to go" : " days to go");
