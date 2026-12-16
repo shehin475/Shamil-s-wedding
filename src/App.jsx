@@ -1,13 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import botanicalBackground from '../assets/wedding-botanical-background.png';
+import backgroundMusic from '../assets/background-music.m4a';
+import photo1 from '../photos/1.webp';
+import photo2 from '../photos/2.webp';
+import photo3 from '../photos/3.webp';
+import photo4 from '../photos/4.webp';
+import photo5 from '../photos/5.webp';
 
 const photos = [
-  ['photos/1.webp', 'Together, a beautiful beginning'],
-  ['photos/2.webp', 'A portrait of the groom'],
-  ['photos/3.webp', 'A portrait of the bride'],
-  ['photos/4.webp', 'With the people who make every moment special'],
-  ['photos/5.webp', 'A moment to remember'],
+  [photo1, 'Together, a beautiful beginning'],
+  [photo2, 'A portrait of the groom'],
+  [photo3, 'A portrait of the bride'],
+  [photo4, 'With the people who make every moment special'],
+  [photo5, 'A moment to remember'],
 ];
 
 function Intro({ onEnter }) {
@@ -154,7 +160,7 @@ export default function App(){
   const enter=async()=>{setIntro(false);try{await audio.current?.play();setMusic(true);}catch{setMusic(false);}};
   const toggleMusic=async()=>{if(!audio.current)return;if(audio.current.paused){try{await audio.current.play();setMusic(true);}catch{setMusic(false);}}else{audio.current.pause();setMusic(false);}};
   return <>
-    <audio ref={audio} loop preload="none"><source src="assets/background-music.m4a" type="audio/mp4"/></audio>
+    <audio ref={audio} loop preload="none"><source src={backgroundMusic} type="audio/mp4"/></audio>
     <div className="reading-progress" />
     <AnimatePresence>{intro&&<Intro key="intro" onEnter={enter}/>}</AnimatePresence>
     <button className="music-toggle" onClick={toggleMusic} aria-pressed={music}><span>{music?'Ⅱ':'♫'}</span>{music?'Music on':'Music off'}</button>
